@@ -4,13 +4,10 @@ The personal portfolio of **Moanish Ashok Kumar**: Forward Deployed Engineer Int
 
 🌐 **Live site:** [moanish18.github.io/my-digital-portfolio](https://moanish18.github.io/my-digital-portfolio/)
 
-## What's on it
+## Two pages
 
-- **Career knowledge graph**: an interactive force-directed graph of every organisation, project and core technology, with links worked out from what each project used. Hover, drag, or click a project to open it.
-- **Selected work**: GraphForge (Dyau), Skyline Tycoon, the Mandai Procurement RPA bot, the AI Psychologist chatbot and more, plus all 27 projects with filters.
-- **Experience**: all eight roles since 2023, from Blackmagic Design to Dyau.
-- **Credentials explorer**: all 532 certifications from 30 issuers, with search, issuer and year filters, an issuer breakdown and a per-month chart.
-- **Skills, writing, education**, a recommendation from Mandai, and a countdown to National Service (7 Jan 2027).
+- **Main page (`index.html`)**: the short version for recruiters and clients, readable in about 90 seconds. It covers the current role at Dyau, selected work (GraphForge, Skyline Tycoon, Procurement RPA, AI Psychologist), condensed experience, the credentials that matter, education and a downloadable CV.
+- **Archive (`archive.html`)**: everything in detail. It has the interactive career knowledge graph, all 27 projects with filters, all eight roles in full, a searchable explorer for all 532 certifications, all 100 skills and selected LinkedIn posts. Links like `archive.html#p-<project-slug>` open a specific project.
 
 ## How it's built
 
@@ -18,8 +15,11 @@ Plain HTML, CSS and vanilla JavaScript. No framework, no build step, no dependen
 
 | File | What it does |
 | --- | --- |
-| `index.html` | Layout, styles and hand-written copy |
-| `app.js` | Renders everything from the data, plus the graph, charts and explorer |
+| `index.html` | Main page: short, hand-written copy |
+| `archive.html` | Archive page: shells that `app.js` fills from the data |
+| `styles.css` | Shared styles for both pages |
+| `Moanish_Ashok_Kumar_CV.pdf` | The CV linked from both pages |
+| `app.js` | Renders each section that exists on the page, plus the graph, charts and explorer |
 | `data.js` | Generated from a LinkedIn export, so don't edit it by hand |
 | `tools/build_data.py` | Turns a LinkedIn export into `data.js` |
 
