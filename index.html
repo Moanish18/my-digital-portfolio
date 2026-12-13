@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Moanish Ashok Kumar — Applied AI Engineer · Singapore</title>
-<meta name="description" content="Applied AI graduate from Temasek Polytechnic. 500+ certifications. AI, RPA, Cloud, Full-Stack. Incoming SUTD Design & AI." />
+<title>Moanish Ashok Kumar — Forward Deployed AI Engineer · Singapore</title>
+<meta name="description" content="Forward Deployed Engineer Intern at Dyau, building GraphForge, an enterprise graph-analytics platform for banks. Applied AI graduate, MITx MicroMasters learner, 530+ certifications, incoming SUTD Design &amp; AI." />
 
 <!-- Open Graph / link preview -->
 <meta property="og:type" content="profile" />
-<meta property="og:title" content="Moanish Ashok Kumar — Applied AI Engineer" />
-<meta property="og:description" content="500+ certifications. 300+ Credly badges. IBM Certified AI Engineer. Building things that bridge AI and the real world." />
+<meta property="og:title" content="Moanish Ashok Kumar — Forward Deployed AI Engineer" />
+<meta property="og:description" content="Graph analytics, GraphRAG and applied AI for banking at Dyau. 3/3 Neo4j certifications. 530+ certifications. Building things that bridge AI and the real world." />
 <meta property="og:image" content="moanish.jpg" />
 <meta property="og:locale" content="en_SG" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Moanish Ashok Kumar — Applied AI Engineer" />
-<meta name="twitter:description" content="500+ certifications. IBM Certified AI Engineer. Incoming SUTD Design & AI." />
+<meta name="twitter:title" content="Moanish Ashok Kumar — Forward Deployed AI Engineer" />
+<meta name="twitter:description" content="Forward Deployed Engineer Intern at Dyau · GraphForge · 3/3 Neo4j certified · Incoming SUTD Design &amp; AI." />
 <meta name="twitter:image" content="moanish.jpg" />
 
 <!-- Favicon (inline SVG with accent dot) -->
@@ -42,7 +42,8 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  @supports (overflow: clip) { html, body { overflow-x: clip; } }
   body {
     background: var(--bg);
     color: var(--ink);
@@ -239,9 +240,10 @@
     max-width: 1400px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 50px;
   }
+  @media (max-width: 1100px) { .ribbon-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 820px) { .ribbon-grid { grid-template-columns: 1fr; gap: 32px; } }
   .ribbon-card { border-left: 2px solid var(--accent); padding-left: 28px; }
   .ribbon-card .tag {
@@ -632,12 +634,13 @@
 
   .skills-matrix {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 1px;
     background: var(--rule);
     border: 1px solid var(--rule);
   }
-  @media (max-width: 820px) { .skills-matrix { grid-template-columns: 1fr; } }
+  @media (max-width: 1100px) { .skills-matrix { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { .skills-matrix { grid-template-columns: 1fr; } }
   .skill-block {
     background: var(--bg);
     padding: 30px 26px;
@@ -1005,6 +1008,83 @@
     transition: opacity .3s ease;
   }
   .press-source a:hover { opacity: 0.7; }
+
+  /* ───── LINKS IN PROJECTS ───── */
+  .project a.p-link { border-bottom: 1px solid transparent; transition: border-color .3s ease, color .3s ease; }
+  .project a.p-link:hover { color: var(--accent); border-color: var(--accent); }
+  .project a.p-arrow-link { display: inline-block; }
+  .project .p-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  /* ───── NOW / ROADMAP ───── */
+  .now-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--rule);
+  }
+  @media (max-width: 1000px) { .now-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { .now-grid { grid-template-columns: 1fr; } }
+  .now-step {
+    padding: 34px 28px 38px;
+    border-right: 1px solid var(--rule);
+    position: relative;
+  }
+  .now-step:last-child { border-right: none; }
+  @media (max-width: 1000px) {
+    .now-step { border-bottom: 1px solid var(--rule); }
+    .now-step:nth-child(2n) { border-right: none; }
+  }
+  .now-step .when {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .now-step .when::before {
+    content: "";
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    border: 1px solid var(--ink-dim);
+  }
+  .now-step.done .when::before { background: var(--ink-dim); }
+  .now-step.live .when { color: var(--green); }
+  .now-step.live .when::before { background: var(--green); border-color: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 2s ease-in-out infinite; }
+  .now-step.next .when { color: var(--gold); }
+  .now-step.next .when::before { border-color: var(--gold); }
+  .now-step h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--paper);
+    margin-bottom: 10px;
+  }
+  .now-step h3 em { font-style: italic; color: var(--accent-soft); }
+  .now-step p { font-size: 14px; color: var(--paper-dim); line-height: 1.6; }
+  .now-step .countdown {
+    margin-top: 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
 </style>
 </head>
 <body>
@@ -1013,37 +1093,38 @@
   <div class="brand">M.A.K<span>.</span></div>
   <div class="links">
     <a href="#about">About</a>
+    <a href="#now">Now</a>
     <a href="#credentials">Credentials</a>
     <a href="#projects">Projects</a>
     <a href="#experience">Experience</a>
     <a href="#education">Education</a>
     <a href="#contact">Contact</a>
   </div>
-  <div class="status">Open to work</div>
+  <div class="status">FDE @ Dyau</div>
 </nav>
 
 <section class="hero">
-  <div class="hero-mark">500+</div>
+  <div class="hero-mark">532</div>
   <div class="hero-grid">
     <div>
       <div class="eyebrow">
         <span class="line"></span>
-        <span>Portfolio · 2026 · Singapore</span>
+        <span>Portfolio · Updated Dec 2026 · Singapore</span>
       </div>
       <h1>
         Moanish<br>
         Ashok <span class="italic">Kumar</span><span style="color:var(--accent)">.</span>
       </h1>
       <div class="role-line">
+        <span class="tag">Forward Deployed Engineering</span>
+        <span class="dot">/</span>
+        <span class="tag">Graph Analytics</span>
+        <span class="dot">/</span>
+        <span class="tag">GraphRAG</span>
+        <span class="dot">/</span>
         <span class="tag">Applied AI</span>
         <span class="dot">/</span>
-        <span class="tag">RPA</span>
-        <span class="dot">/</span>
-        <span class="tag">Cloud</span>
-        <span class="dot">/</span>
-        <span class="tag">Full-Stack</span>
-        <span class="dot">/</span>
-        <span class="tag">Business Analysis</span>
+        <span class="tag">Cloud &amp; RPA</span>
       </div>
     </div>
 
@@ -1057,16 +1138,16 @@
       </div>
 
       <div class="meta-row">// Currently</div>
-      <div class="meta-val">Open to new opportunities. Most recently Business Analyst Intern at <strong style="font-style:normal; color:var(--accent-soft)">Accenture</strong> (Apr – Aug 2026).</div>
+      <div class="meta-val">Forward Deployed Engineer Intern at <strong style="font-style:normal; color:var(--accent-soft)">Dyau</strong>, taking GraphForge into banks. Studying the <em>MITx MicroMasters</em> in Statistics &amp; Data Science.</div>
 
       <div class="meta-row">// Holdings</div>
       <div class="meta-val large">
-        500+
-        <span class="small">Certifications · 300+ Credly badges</span>
+        532
+        <span class="small">Certifications · 3/3 Neo4j</span>
       </div>
 
       <div class="meta-row">// Next</div>
-      <div class="meta-val">Incoming <em>SUTD</em> · Design &amp; Artificial Intelligence</div>
+      <div class="meta-val">National Service from <em>7 Jan 2027</em>, then <em>SUTD</em> · Design &amp; AI<span class="ns-count" style="display:block; font-family:var(--mono); font-style:normal; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-top:8px;"></span></div>
 
       <div class="meta-row">// Based</div>
       <div class="meta-val">Singapore <em>·</em> on-site, hybrid &amp; remote</div>
@@ -1077,14 +1158,19 @@
 <div class="ribbon reveal">
   <div class="ribbon-grid">
     <div class="ribbon-card">
-      <div class="tag">— Latest Milestone</div>
-      <h3>Accepted into <em>SUTD</em> · Design &amp; Artificial Intelligence</h3>
-      <p>Not just another AI programme — SUTD's approach pairs technical depth with design thinking, building systems that actually make sense to the people who use them.</p>
+      <div class="tag">— Now · Oct 2026</div>
+      <h3>Forward Deployed Engineer at <em>Dyau</em></h3>
+      <p>Taking GraphForge, an enterprise graph-analytics platform, from development into the hands of banks: building features, deploying them, and walking stakeholders through how they work.</p>
     </div>
     <div class="ribbon-card">
-      <div class="tag">— Recognition</div>
-      <h3>500 <em>certifications</em> · 300 Credly badges · IBM AI Engineer</h3>
-      <p>One badge represents a moment of choosing progress over comfort. Five hundred represent a habit. Operational Excellence Award winner at Alphaeus during the Desktop Engineer stint.</p>
+      <div class="tag">— Latest Milestone · Nov 2026</div>
+      <h3>Three <em>Neo4j</em> certifications in three weeks</h3>
+      <p>From zero Cypher to Certified Professional (95%), Graph Data Science (98%) and Neo4j &amp; Generative AI (100%), working through GraphAcademy end to end.</p>
+    </div>
+    <div class="ribbon-card">
+      <div class="tag">— Next · Jan 2027</div>
+      <h3>National Service, then <em>SUTD</em> Design &amp; AI</h3>
+      <p>Enlisting on 7 January 2027, with an accepted offer to read Design &amp; Artificial Intelligence at SUTD, where technical depth meets design thinking.</p>
     </div>
   </div>
 </div>
@@ -1097,15 +1183,15 @@
 
   <div class="about-grid">
     <div class="about-body">
-      <p>I'm an Applied Artificial Intelligence graduate from Temasek Polytechnic, soon heading to SUTD for Design &amp; AI. Strong in Python, data structures, and full-stack development — applied across machine learning, cloud, RPA, data analytics, cybersecurity, and mobile.</p>
-      <p>I've shipped real solutions for real teams. At Mandai Wildlife Group I built a Procurement RPA bot in Power Automate that saved the department roughly 1,200 hours. I tested an AI receipt-recognition model to a 97% accuracy benchmark. At Accenture, I supported regional digital transformation projects across Jira and Salesforce as a Business Analyst Intern.</p>
-      <div class="quote">"Tech alone isn't enough. You can build something powerful, but if it doesn't solve a real problem properly, it kind of misses the point."</div>
-      <p>Helpdesk to architecture, full-stack engineering to enterprise AI — the working life I've built spans the whole arc. Always learning. Always shipping. Currently going deeper on agentic AI, RAG systems, and serverless architectures.</p>
+      <p>I'm an Applied Artificial Intelligence graduate from Temasek Polytechnic, now a Forward Deployed Engineer Intern at Dyau. I help take GraphForge, a multi-tenant graph-analytics platform on Oracle Autonomous Database, into banks: an anti-money-laundering ML pipeline, data onboarding for a bank pilot, a privately hosted AI assistant and end-to-end deployment.</p>
+      <p>Before that I shipped real solutions for real teams. At Mandai Wildlife Group I built a Procurement RPA bot in Power Automate that saved roughly 1,200 hours and tested an AI receipt-recognition model to 97% accuracy. At Accenture I supported regional digital transformation projects across Jira and Salesforce as a Business Analyst Intern.</p>
+      <div class="quote">"The relationships in your data can be worth as much as the data itself."</div>
+      <p>I'm deepening the theory through the MITx MicroMasters in Statistics &amp; Data Science, and going deeper on knowledge graphs, GraphRAG and local LLMs. I enlist for National Service on 7 January 2027, and then head to SUTD for Design &amp; AI.</p>
     </div>
 
     <div class="stats">
       <div class="stat">
-        <div class="num">500<span class="plus">+</span></div>
+        <div class="num">532</div>
         <div class="label">Certifications</div>
       </div>
       <div class="stat">
@@ -1113,21 +1199,52 @@
         <div class="label">Credly Badges</div>
       </div>
       <div class="stat">
-        <div class="num">1.5<span class="plus">K+</span></div>
-        <div class="label">Connections</div>
+        <div class="num">1.8<span class="plus">K+</span></div>
+        <div class="label">LinkedIn Followers</div>
       </div>
       <div class="stat">
-        <div class="num">12</div>
-        <div class="label">Major Projects</div>
+        <div class="num">26</div>
+        <div class="label">Projects</div>
       </div>
       <div class="stat">
-        <div class="num">5</div>
+        <div class="num">6</div>
         <div class="label">Internships &amp; Roles</div>
       </div>
       <div class="stat">
-        <div class="num">120<span class="plus">+</span></div>
-        <div class="label">AI/ML Endorsements</div>
+        <div class="num">100<span class="plus">%</span></div>
+        <div class="label">Neo4j &amp; GenAI Exam</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="now" class="reveal">
+  <div class="section-head">
+    <span class="num">02 — Now &amp; Next</span>
+    <h2>Where I am, and where I'm <span class="em">headed</span>.</h2>
+  </div>
+
+  <div class="now-grid">
+    <div class="now-step done">
+      <div class="when">Apr — Aug 2026</div>
+      <h3>Business Analyst · <em>Accenture</em></h3>
+      <p>Requirements, user stories and SIT/UAT defect management across regional Salesforce programmes.</p>
+    </div>
+    <div class="now-step live">
+      <div class="when">Oct 2026 — Present</div>
+      <h3>Forward Deployed Engineer · <em>Dyau</em></h3>
+      <p>Building and deploying GraphForge for banks: AML pipeline, bank-pilot data onboarding, private AI assistant.</p>
+    </div>
+    <div class="now-step live">
+      <div class="when">Oct 2026 — Present</div>
+      <h3>MITx <em>MicroMasters</em></h3>
+      <p>Statistics &amp; Data Science: probability, inference, and machine learning from linear models to deep learning.</p>
+    </div>
+    <div class="now-step next">
+      <div class="when">7 Jan 2027</div>
+      <h3>National Service, then <em>SUTD</em></h3>
+      <p>Enlisting for NS. Offer accepted for Design &amp; Artificial Intelligence at SUTD.</p>
+      <div class="countdown ns-count"></div>
     </div>
   </div>
 </section>
@@ -1135,16 +1252,17 @@
 <section id="credentials" class="cred-section full reveal">
   <div style="max-width:1400px; margin:0 auto; padding:0 32px;">
     <div class="section-head">
-      <span class="num">02 — Credentials</span>
-      <h2>Five hundred and <span class="em">counting</span>.</h2>
+      <span class="num">03 — Credentials</span>
+      <h2>Five hundred thirty-two and <span class="em">counting</span>.</h2>
     </div>
     <p style="font-size:18px; color:var(--paper-dim); max-width:720px; line-height:1.6;">
-      500+ certifications in total — with 300+ of them verified on Credly. Issued by IBM SkillsBuild, AWS Training, Cisco Networking Academy, Microsoft Learn, MongoDB University, The Linux Foundation, NVIDIA, Google Cloud Skills Boost, AI Singapore, and Coursera. Flagship is IBM AI Engineer Professional. The headline numbers below are real counts — not rounded for effect.
+      532 licences and certifications in total, with 300+ verified on Credly. Issued by Neo4j, IBM SkillsBuild, AWS Training, Cisco Networking Academy, Microsoft Learn, MongoDB University, The Linux Foundation, NVIDIA, Google Cloud Skills Boost, AI Singapore and Coursera. The newest are all three Neo4j certifications, earned in November 2026 within three weeks of writing my first line of Cypher.
     </p>
   </div>
 
   <div style="max-width:1400px; margin:60px auto 0; padding:0 32px;">
     <div class="vendor-grid">
+      <div class="vendor-cell"><div class="v-name">Neo4j</div><div class="v-count">3 / 3 · 95–100%</div></div>
       <div class="vendor-cell"><div class="v-name">AWS</div><div class="v-count">41 Credentials</div></div>
       <div class="vendor-cell"><div class="v-name">IBM</div><div class="v-count">Specialist · Advanced</div></div>
       <div class="vendor-cell"><div class="v-name">Cisco</div><div class="v-count">Ethical Hacker · Cyber</div></div>
@@ -1162,6 +1280,9 @@
 
   <div class="cred-marquee-wrap" style="margin-top:80px;">
     <div class="cred-marquee">
+      <div class="cred-chip"><span class="vendor">Neo4j</span>Certified Professional · 95%</div>
+      <div class="cred-chip"><span class="vendor">Neo4j</span>Graph Data Science · 98%</div>
+      <div class="cred-chip"><span class="vendor">Neo4j</span>Neo4j &amp; Generative AI · 100%</div>
       <div class="cred-chip"><span class="vendor">IBM</span>AI Engineer Professional Certificate</div>
       <div class="cred-chip"><span class="vendor">IBM</span>Machine Learning Specialist · Advanced</div>
       <div class="cred-chip"><span class="vendor">IBM</span>Data Science Professional</div>
@@ -1183,6 +1304,9 @@
       <div class="cred-chip"><span class="vendor">Google</span>Advanced Data Analytics</div>
       <div class="cred-chip"><span class="vendor">Google</span>UX Design</div>
       <div class="cred-chip"><span class="vendor">Google</span>IT Automation with Python</div>
+      <div class="cred-chip"><span class="vendor">Neo4j</span>Certified Professional · 95%</div>
+      <div class="cred-chip"><span class="vendor">Neo4j</span>Graph Data Science · 98%</div>
+      <div class="cred-chip"><span class="vendor">Neo4j</span>Neo4j &amp; Generative AI · 100%</div>
       <div class="cred-chip"><span class="vendor">IBM</span>AI Engineer Professional Certificate</div>
       <div class="cred-chip"><span class="vendor">IBM</span>Machine Learning Specialist · Advanced</div>
       <div class="cred-chip"><span class="vendor">IBM</span>Data Science Professional</div>
@@ -1255,7 +1379,7 @@
 
 <section id="projects" class="reveal">
   <div class="section-head">
-    <span class="num">03 — Selected Work</span>
+    <span class="num">04 — Selected Work</span>
     <h2>Things I've <span class="em">shipped</span>.</h2>
   </div>
 
@@ -1263,6 +1387,40 @@
 
     <div class="project">
       <div class="p-num">01 /</div>
+      <div>
+        <div class="p-title"><em>GraphForge</em> — Graph Analytics for Banking<span class="p-badge">Current</span></div>
+        <div class="p-org">Dyau Pte Ltd · Oct 2026 – Present</div>
+      </div>
+      <div>
+        <div class="p-desc">A multi-tenant SaaS platform on Oracle Autonomous Database that shows banks the relationships hidden in their data, with ready-made solutions for anti-money laundering, fraud, network and threat intelligence, and key-customer (KOL) mapping. I built the in-database AML pipeline (graph features, neural networks and automated tuning alongside rule-based alerts, so investigators get a risk score with its reasons), monthly and quarterly KOL tier tracking, and the data onboarding for a bank pilot. I also moved the "Ask GraphForge" assistant onto a locally hosted model so client data never leaves the environment, and deployed the platform end to end.</div>
+        <div class="p-stack"><span>Java</span><span>Spring Boot</span><span>Python</span><span>Next.js</span><span>Oracle ADB</span><span>PostgreSQL</span><span>Keycloak</span><span>Docker</span><span>Ollama</span></div>
+      </div>
+      <div class="p-meta">
+        <div class="p-arrow">↗</div>
+        <div><span class="label">Domain</span>AML · Fraud · KOL</div>
+        <div><span class="label">Status</span>Bank pilot &amp; demos</div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="p-num">02 /</div>
+      <div>
+        <div class="p-title"><a class="p-link" href="https://moanish18.github.io/skyline-tycoon/" target="_blank" rel="noopener"><em>Skyline Tycoon</em> — Idle Game</a></div>
+        <div class="p-org">Personal · 2026</div>
+      </div>
+      <div>
+        <div class="p-desc">An idle tycoon game I built because I got bored. 25 floors from a lemonade stand to a universe forge, 6 unlockable characters, a "Rebrand" prestige loop for permanent Fame, offline earnings, combo tapping and bonus drones, plus an animated day/night skyline. It works offline and installs like an app, in pure HTML, CSS and JavaScript with zero dependencies, hosted on GitHub Pages.</div>
+        <div class="p-stack"><span>JavaScript</span><span>Canvas</span><span>PWA</span><span>Offline-first</span><span>GitHub Pages</span></div>
+      </div>
+      <div class="p-meta">
+        <a class="p-arrow-link" href="https://moanish18.github.io/skyline-tycoon/" target="_blank" rel="noopener"><div class="p-arrow">↗</div></a>
+        <div><span class="label">Play</span><a class="p-link" href="https://moanish18.github.io/skyline-tycoon/" target="_blank" rel="noopener">Live in browser</a></div>
+        <div><span class="label">Dependencies</span>Zero</div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="p-num">03 /</div>
       <div>
         <div class="p-title">Procurement Department <em>RPA Bot</em></div>
         <div class="p-org">Mandai Wildlife Group · 2025–2026</div>
@@ -1279,7 +1437,7 @@
     </div>
 
     <div class="project">
-      <div class="p-num">02 /</div>
+      <div class="p-num">04 /</div>
       <div>
         <div class="p-title">AI Psychologist <em>Chatbot</em></div>
         <div class="p-org">Temasek Polytechnic · 2024–2025</div>
@@ -1296,7 +1454,7 @@
     </div>
 
     <div class="project">
-      <div class="p-num">03 /</div>
+      <div class="p-num">05 /</div>
       <div>
         <div class="p-title">AI <em>Image Recognition</em> Model Testing</div>
         <div class="p-org">Mandai Wildlife Group · 2025</div>
@@ -1313,7 +1471,7 @@
     </div>
 
     <div class="project">
-      <div class="p-num">04 /</div>
+      <div class="p-num">06 /</div>
       <div>
         <div class="p-title"><em>BreakTime</em> — IoT Wellbeing</div>
         <div class="p-org">Temasek Polytechnic · 2024–2025</div>
@@ -1330,7 +1488,7 @@
     </div>
 
     <div class="project">
-      <div class="p-num">05 /</div>
+      <div class="p-num">07 /</div>
       <div>
         <div class="p-title"><em>SmartSort</em> — Serverless Vision</div>
         <div class="p-org">Temasek Polytechnic · 2024</div>
@@ -1347,7 +1505,7 @@
     </div>
 
     <div class="project">
-      <div class="p-num">06 /</div>
+      <div class="p-num">08 /</div>
       <div>
         <div class="p-title"><em>ConciseMail</em> — RPA Bot</div>
         <div class="p-org">Temasek Polytechnic · 2024</div>
@@ -1364,7 +1522,7 @@
     </div>
 
     <div class="project">
-      <div class="p-num">07 /</div>
+      <div class="p-num">09 /</div>
       <div>
         <div class="p-title">Microsoft <em>Copilot Prompt Engineering</em></div>
         <div class="p-org">Mandai Wildlife Group · 2025</div>
@@ -1381,7 +1539,7 @@
     </div>
 
     <div class="project">
-      <div class="p-num">08 /</div>
+      <div class="p-num">10 /</div>
       <div>
         <div class="p-title">Deep Learning · <em>GTSRB</em></div>
         <div class="p-org">Temasek Polytechnic · 2024–2025</div>
@@ -1398,7 +1556,7 @@
     </div>
 
     <div class="project">
-      <div class="p-num">09 /</div>
+      <div class="p-num">11 /</div>
       <div>
         <div class="p-title"><em>GenAI Tourism</em> Brand Analysis</div>
         <div class="p-org">Mandai Wildlife Group · 2025</div>
@@ -1415,7 +1573,7 @@
     </div>
 
     <div class="project">
-      <div class="p-num">10 /</div>
+      <div class="p-num">12 /</div>
       <div>
         <div class="p-title"><em>GreenHub</em> — Sustainability App</div>
         <div class="p-org">Temasek Polytechnic · 2024</div>
@@ -1432,7 +1590,7 @@
     </div>
 
     <div class="project">
-      <div class="p-num">11 /</div>
+      <div class="p-num">13 /</div>
       <div>
         <div class="p-title">HDB Resale <em>Price Prediction</em></div>
         <div class="p-org">Temasek Polytechnic · 2024</div>
@@ -1449,7 +1607,7 @@
     </div>
 
     <div class="project">
-      <div class="p-num">12 /</div>
+      <div class="p-num">14 /</div>
       <div>
         <div class="p-title">Microsoft <em>Tay</em> · AI Ethics Study</div>
         <div class="p-org">Temasek Polytechnic · 2024–2025</div>
@@ -1471,11 +1629,26 @@
 <section id="experience" class="exp-section full reveal">
   <div style="max-width:1400px; margin:0 auto; padding:120px 32px;">
     <div class="section-head">
-      <span class="num">04 — Experience</span>
+      <span class="num">05 — Experience</span>
       <h2>Where I've <span class="em">worked</span>.</h2>
     </div>
 
     <div class="exp-grid">
+
+      <div class="exp">
+        <div class="e-date">
+          Oct 2026 — Present
+          <span class="duration">Remote · Dyau</span>
+        </div>
+        <div>
+          <div class="e-role">Forward Deployed <em>Engineer</em> Intern</div>
+          <div class="e-company">Dyau Pte Ltd · GraphForge</div>
+          <div class="e-body">Taking GraphForge, an enterprise graph-analytics platform, into the banks and businesses that use it. Built the anti-money-laundering ML pipeline inside Oracle Autonomous Database; deployed the platform as Docker services with the assistant's language model on a separate GPU machine; moved "Ask GraphForge" to a locally hosted model; designed data onboarding for a bank pilot; added monthly and quarterly KOL analysis; fixed UAT defects and supported live demos to bank and technology-partner stakeholders. I also write the solution design documents and user guides for each release.</div>
+        </div>
+        <div class="e-tags">
+          <span>Graph Analytics</span><span>Oracle ADB</span><span>Spring Boot</span><span>Python</span><span>Next.js</span><span>Keycloak</span><span>Docker</span><span>Local LLMs</span>
+        </div>
+      </div>
 
       <div class="exp">
         <div class="e-date">
@@ -1526,12 +1699,12 @@
       <div class="exp">
         <div class="e-date">
           Aug 2024 — Oct 2024
-          <span class="duration">3 months · Part-time</span>
+          <span class="duration">3 months · Internship</span>
         </div>
         <div>
-          <div class="e-role"><em>Assistant Software</em> Engineer</div>
+          <div class="e-role"><em>Software Engineer</em> Intern</div>
           <div class="e-company">MIRAE Distributions</div>
-          <div class="e-body">Built containerised full-stack apps with React.js, Node.js, and MongoDB. Designed REST APIs, implemented auth, optimised queries. Used Docker to standardise dev and prod. Built RPA bots for data extraction and report generation. Agile sprints, code reviews, shipping production features.</div>
+          <div class="e-body">Shipped across four domains in three months at a fast-paced startup. Built containerised full-stack apps with React.js, Node.js and MongoDB, designed REST APIs and secure auth, and optimised queries. Used Docker to standardise dev and prod, and built RPA bots for data extraction, email processing and report generation.</div>
         </div>
         <div class="e-tags">
           <span>React</span><span>Node</span><span>MongoDB</span><span>Docker</span><span>REST</span>
@@ -1546,7 +1719,7 @@
         <div>
           <div class="e-role"><em>Desktop Engineer</em></div>
           <div class="e-company">Alphaeus Pte Ltd</div>
-          <div class="e-body">Optimising desktop infrastructure at IMH. Troubleshooting, deploying, and maintaining environments under real production pressure. Networking fundamentals, PowerShell scripting, Wi-Fi testing across indoor sites. Where the operational fundamentals got laid.</div>
+          <div class="e-body">Deployed on-site at the Institute of Mental Health (IMH), where system reliability directly affects clinical operations. Troubleshot, deployed and maintained desktop environments under real pressure, with networking fundamentals and PowerShell scripting. Where the operational fundamentals got laid.</div>
           <div class="e-recog">★ Operational Excellence Award</div>
         </div>
         <div class="e-tags">
@@ -1561,7 +1734,7 @@
 <!-- ─────────── RECOMMENDATION ─────────── -->
 <section class="recommendation full reveal">
   <div class="recommendation-inner">
-    <span class="rec-eyebrow">04.5 — Recommendation</span>
+    <span class="rec-eyebrow">05.5 — Recommendation</span>
     <blockquote class="rec-quote">
       Moanish approaches problems with <span class="highlight">thoughtfulness and clarity</span>, learns independently, and consistently delivers work that <span class="highlight">stakeholders can trust</span>. He brings professionalism, a strong sense of responsibility to everything he does, and contributes positively to the teams and people around him.
     </blockquote>
@@ -1578,7 +1751,7 @@
 
 <section id="skills" class="reveal">
   <div class="section-head">
-    <span class="num">05 — Toolkit</span>
+    <span class="num">06 — Toolkit</span>
     <h2>What I <span class="em">use</span>.</h2>
   </div>
 
@@ -1654,12 +1827,36 @@
         <li>Figma · UX research · MIRO</li>
       </ul>
     </div>
+
+    <div class="skill-block">
+      <div class="icon">η</div>
+      <h3>Graphs &amp; GraphRAG</h3>
+      <ul>
+        <li>Neo4j · Cypher · Data modelling</li>
+        <li>Graph Data Science · Projections</li>
+        <li>Knowledge graphs · Vector search</li>
+        <li>neo4j-graphrag · MCP tools</li>
+        <li>AML · Fraud · KOL network analytics</li>
+      </ul>
+    </div>
+
+    <div class="skill-block">
+      <div class="icon">θ</div>
+      <h3>Enterprise Platforms</h3>
+      <ul>
+        <li>Java · Spring Boot microservices</li>
+        <li>Next.js · TypeScript</li>
+        <li>Oracle Autonomous DB · PostgreSQL</li>
+        <li>Keycloak · Data tokenisation</li>
+        <li>Ollama · Local LLMs on GPU hosts</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section id="education" class="reveal">
   <div class="section-head">
-    <span class="num">06 — Education</span>
+    <span class="num">07 — Education</span>
     <h2>The <span class="em">long</span> arc.</h2>
   </div>
 
@@ -1669,13 +1866,22 @@
       <div class="year">Incoming</div>
       <div>
         <div class="school">Singapore University of Technology &amp; Design <em>· SUTD</em></div>
-        <div class="program">Design &amp; Artificial Intelligence</div>
+        <div class="program">Design &amp; Artificial Intelligence · after National Service</div>
       </div>
       <div class="status incoming">★ Offer accepted</div>
     </div>
 
     <div class="edu-row">
-      <div class="year">2023 — 2026</div>
+      <div class="year">Oct 2026 — Present</div>
+      <div>
+        <div class="school">MITx MicroMasters® <em>· Statistics &amp; Data Science</em></div>
+        <div class="program">Massachusetts Institute of Technology (online) · Probability · Statistical inference · Machine learning · Data analysis in Python</div>
+      </div>
+      <div class="status incoming">In progress</div>
+    </div>
+
+    <div class="edu-row">
+      <div class="year">Apr 2023 — Apr 2026</div>
       <div>
         <div class="school"><em>Temasek Polytechnic</em></div>
         <div class="program">Diploma in Applied Artificial Intelligence · 15+ activities &amp; clubs · Dell InnovateFest Hackathon</div>
@@ -1707,7 +1913,7 @@
 <!-- ─────────── PRESS / FEATURED ─────────── -->
 <section class="press full reveal">
   <div class="press-inner">
-    <span class="num">07 — As featured in</span>
+    <span class="num">08 — As featured in</span>
     <div>
       <blockquote class="press-quote">
         "Building the Procurement RPA Bot taught me how technology can <em style="color:var(--accent); font-style:italic;">free people to focus on higher-value work</em>."
@@ -1725,7 +1931,7 @@
   <div class="pretext">— Let's build something —</div>
   <h2>Want to <em>work</em><br>together?</h2>
   <p style="font-family:var(--mono); font-size:13px; color:var(--paper-dim); max-width:540px; margin:0 auto; line-height:1.7;">
-    Open to AI engineering, ML, RPA, business analyst, and full-stack roles. Recently completed an internship at Accenture · TP graduate · SUTD-bound. Based in Singapore — happy on-site, hybrid, or remote.
+    Forward Deployed Engineer Intern at Dyau · TP graduate · MITx MicroMasters learner · SUTD-bound. Enlisting for National Service on 7 January 2027. Always happy to talk graphs, GraphRAG and applied AI.
   </p>
   <div class="contact-links">
     <a href="https://www.linkedin.com/in/moanish18" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
@@ -1737,7 +1943,7 @@
 
 <footer>
   <div>© 2026 Moanish Ashok Kumar <span class="dot">·</span> Singapore</div>
-  <div>Designed &amp; built solo <span class="dot">·</span> v2.0</div>
+  <div>Designed &amp; built solo <span class="dot">·</span> v3.0 · Updated Dec 2026</div>
 </footer>
 
 <script>
@@ -1750,6 +1956,17 @@
     });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // National Service countdown (enlistment 7 Jan 2027, Singapore time)
+  (function () {
+    const enlist = new Date('2027-01-07T00:00:00+08:00');
+    const days = Math.ceil((enlist - new Date()) / 86400000);
+    const text = days > 1 ? days + ' days to enlistment'
+               : days === 1 ? 'Enlisting tomorrow'
+               : days === 0 ? 'Enlisting today'
+               : 'Currently serving National Service';
+    document.querySelectorAll('.ns-count').forEach(el => { el.textContent = text; });
+  })();
 </script>
 </body>
 </html>
