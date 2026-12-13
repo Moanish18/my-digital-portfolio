@@ -47,7 +47,7 @@
     const dt = new Date(D.updated + "T00:00:00");
     $$("[data-updated]").forEach(el => el.textContent = MONTHS[dt.getMonth()] + " " + dt.getFullYear());
   }
-  if (D.profile.languages && D.profile.languages.length) {
+  if ($("#langs") && D.profile.languages && D.profile.languages.length) {
     $("#langs").innerHTML = D.profile.languages.map(l => esc(l.language) + "<br><span>" + esc(l.proficiency) + "</span>").join("<br>");
   }
 
@@ -107,7 +107,7 @@
   const pList = $("#projList"), pFilters = $("#projFilters");
   const orgs = ["All"].concat(Array.from(new Set(PROJECTS.map(p => p.org))));
   let curOrg = "All";
-  orgs.forEach(o => {
+  if (pFilters) orgs.forEach(o => {
     const n = o === "All" ? PROJECTS.length : PROJECTS.filter(p => p.org === o).length;
     const b = document.createElement("button");
     b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", o === "All");
@@ -141,16 +141,21 @@
     row.querySelector("button").setAttribute("aria-expanded", open);
   }
   function openProject(id) {
+    if (!pList) { location.href = "archive.html#" + id; return; }
     let row = document.getElementById(id);
     if (!row) { curOrg = "All"; $$(".chip", pFilters).forEach((x, i) => x.setAttribute("aria-pressed", i === 0)); renderProjects(); row = document.getElementById(id); }
     if (!row) return;
     toggleRow(row, true);
     row.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
   }
-  renderProjects();
+  if (pList) {
+    renderProjects();
+    if (/^#p-/.test(location.hash)) setTimeout(() => openProject(location.hash.slice(1)), 350);
+  }
   $$("[data-open]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); openProject(a.dataset.open); }));
 
   /* ───────── Experience ───────── */
+  if ($("#xpList")) {
   const AWARDS = { "Alphaeus Pte Ltd": "★ Operational Excellence Award", "Mandai Wildlife Group": "★ Letter of recommendation from supervisor" };
   const awarded = new Set();
   $("#xpList").innerHTML = D.experience.map((x, i) => {
@@ -171,12 +176,19 @@
     const b = a.querySelector(".toggle");
     b.onclick = () => { a.classList.toggle("open"); b.textContent = a.classList.contains("open") ? "Show less −" : "Read more +"; };
   });
+  }
 
   /* ───────── Credentials: issuer bars ───────── */
   const issuerSorted = Object.entries(issuers).sort((a, b) => b[1] - a[1]);
   const top = issuerSorted.slice(0, 12), rest = issuerSorted.slice(12);
   const maxI = top[0][1];
+  const PAGE = 24; let shown = PAGE; let renderCerts = () => {};
   const short = n => n.replace("Amazon Web Services (AWS)", "AWS").replace("The Linux Foundation", "Linux Foundation").replace("Google Cloud Skills Boost", "Google Cloud");
+  // animate bars when visible
+  const barIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { $$("i[data-w]", e.target).forEach(i => i.style.width = i.dataset.w + "%"); barIO.unobserve(e.target); }
+  }), { threshold: 0.3 });
+  if ($("#issuerBars")) {
   $("#issuerCount").textContent = issuerSorted.length + " issuers";
   $("#issuerBars").innerHTML = top.map(([n, c]) =>
     `<div class="row" data-issuer="${esc(n)}" role="button" tabindex="0" title="Show ${esc(n)} credentials"><span>${esc(short(n))}</span><span class="b"><i data-w="${(c / maxI * 100).toFixed(1)}"></i></span><em>${c}</em></div>`).join("") +
@@ -185,15 +197,14 @@
     const go = () => { $("#exIssuer").value = r.dataset.issuer; $("#exSearch").value = ""; $("#exYear").value = ""; shown = PAGE; renderCerts(); $("#explorer").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }); };
     r.onclick = go; r.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
   });
-  // animate bars when visible
-  const barIO = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { $$("i[data-w]", e.target).forEach(i => i.style.width = i.dataset.w + "%"); barIO.unobserve(e.target); }
-  }), { threshold: 0.3 });
-  barIO.observe($("#issuerBars")); barIO.observe($("#neoCard"));
+  barIO.observe($("#issuerBars"));
+  }
+  $$("#neoCard, .neo").forEach(el => barIO.observe(el));
 
   /* ───────── Credentials: per-month chart ───────── */
   (function chart() {
     const svg = $("#certChart");
+    if (!svg) return;
     const pts = D.certs.map(c => parseMonth(c.d)).filter(Boolean);
     const key = p => p.y * 12 + p.m;
     const lo = Math.min(...pts.map(key)), hi = Math.max(...pts.map(key));
@@ -218,13 +229,13 @@
   })();
 
   /* ───────── Credentials: explorer ───────── */
-  const PAGE = 24; let shown = PAGE;
+  if ($("#exSearch")) {
   const exS = $("#exSearch"), exI = $("#exIssuer"), exY = $("#exYear");
   issuerSorted.forEach(([n, c]) => exI.insertAdjacentHTML("beforeend", `<option value="${esc(n)}">${esc(n)} (${c})</option>`));
   Array.from(new Set(D.certs.map(c => (parseMonth(c.d) || {}).y).filter(Boolean))).sort((a, b) => b - a)
     .forEach(y => exY.insertAdjacentHTML("beforeend", `<option value="${y}">${y}</option>`));
   const hl = (s, q) => { const e = esc(s); if (!q) return e; const re = new RegExp("(^|[^a-z0-9])(" + esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"); return e.replace(re, "$1<mark>$2</mark>"); };
-  function renderCerts() {
+  renderCerts = function () {
     const q = exS.value.trim(), iss = exI.value, yr = exY.value;
     const re = q ? new RegExp("(^|[^a-z0-9])" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i") : null;
     const list = D.certs.filter(c =>
@@ -236,13 +247,15 @@
       : `<div class="empty">No credentials match “${esc(q)}”.</div>`;
     $("#exMore").style.display = list.length > shown ? "" : "none";
     $("#exMore").textContent = `Show ${Math.min(PAGE * 2, list.length - shown)} more`;
-  }
+  };
   let t; exS.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { shown = PAGE; renderCerts(); }, 120); });
   exI.onchange = exY.onchange = () => { shown = PAGE; renderCerts(); };
   $("#exMore").onclick = () => { shown += PAGE * 2; renderCerts(); };
   renderCerts();
+  }
 
   /* ───────── Skills grouped ───────── */
+  if ($("#skillGroups")) {
   const GROUPS = [
     ["Hands-on & Operations", /solder|assembler|electronic|boat/i],
     ["Automation & Microsoft", /automation|rpa|power automate|power apps|copilot|ai builder|office 365|microsoft 365/i],
@@ -260,6 +273,7 @@
   if (other.length) grouped.push(["Other", other]);
   $("#skillGroups").innerHTML = grouped.filter(g => g[1].length).map(([n, l]) =>
     `<div><h4>${esc(n)} · ${l.length}</h4><div class="tags">${l.map(s => "<span>" + esc(s) + "</span>").join("")}</div></div>`).join("");
+  }
 
   /* ───────── Writing ───────── */
   const PICKS = [
@@ -268,7 +282,7 @@
     [/Design & Artificial Intelligence at SUTD/, "The next step: Design & AI at SUTD"],
     [/personal digital portfolio/, "Launching this portfolio, and the people behind it"]
   ];
-  $("#posts").innerHTML = PICKS.map(([re, title]) => {
+  if ($("#posts")) $("#posts").innerHTML = PICKS.map(([re, title]) => {
     const p = D.posts.find(x => x.type !== "repost" && re.test(x.text));
     if (!p) return "";
     const body = p.text.split("\n").filter(l => l && !/^#|lnkd\.in|^https?:|moanish18\.github\.io|^Skyline Tycoon$|^Moanish Ashok Kumar —/.test(l));
@@ -279,6 +293,7 @@
   }).join("");
 
   /* ───────── Education ───────── */
+  if ($("#eduList")) {
   const eduHTML = [];
   eduHTML.push(`<div class="edu"><div class="y">Incoming</div><div><div class="s">Singapore University of Technology &amp; Design <em>· SUTD</em></div><div class="d">Design &amp; Artificial Intelligence · after National Service</div></div><div class="st gold">★ Offer accepted</div></div>`);
   D.education.forEach(e => {
@@ -293,15 +308,16 @@
   });
   eduHTML.push(`<div class="edu"><div class="y">2013 — 2018</div><div><div class="s">Zhonghua Primary School</div><div class="d">PSLE · Scouts · Volleyball · Track · Football</div></div><div class="st">Completed</div></div>`);
   $("#eduList").innerHTML = eduHTML.join("");
+  }
 
   /* ───────── Hero network background ───────── */
-  (function heroNet() {
-    const c = $("#heroNet"), ctx = c.getContext("2d");
+  $$("canvas.net").forEach(function heroNet(c) {
+    const ctx = c.getContext("2d");
     let W, H, dpr, pts = [], running = true, raf;
     function size() {
       dpr = Math.min(2, window.devicePixelRatio || 1);
       W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(70, W * H / 22000));
+      const n = Math.round(Math.max(26, Math.min(70, W * H / 22000)));
       pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() < .12 ? 2.6 : 1.4 }));
     }
     function draw() {
@@ -325,11 +341,13 @@
     tick();
     new IntersectionObserver(es => { running = es[0].isIntersecting; if (running) { cancelAnimationFrame(raf); tick(); } }).observe(c);
     window.addEventListener("resize", () => { size(); if (!running) draw(); });
-  })();
+  });
 
   /* ───────── Career knowledge graph ───────── */
   (function careerGraph() {
-    const cv = $("#careerGraph"), ctx = cv.getContext("2d"), tip = $("#tip");
+    const cv = $("#careerGraph");
+    if (!cv) return;
+    const ctx = cv.getContext("2d"), tip = $("#tip");
     const TYPES = {
       me:      { label: "Me", color: "#e85d2c" },
       org:     { label: "Organisations", color: "#f4ede0" },

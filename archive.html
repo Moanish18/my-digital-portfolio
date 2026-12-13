@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Archive — Moanish Ashok Kumar</title>
+<meta name="description" content="The full archive: career knowledge graph, all projects, every role and all 532 certifications. Forward Deployed Engineer Intern at Dyau, taking GraphForge, an enterprise graph-analytics platform, into banks. Applied AI graduate, MITx MicroMasters learner, 532 certifications, incoming SUTD Design &amp; AI." />
+
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Moanish Ashok Kumar — Forward Deployed AI Engineer" />
+<meta property="og:description" content="Graph analytics, GraphRAG and applied AI for banking at Dyau. 3/3 Neo4j certified. 532 certifications. 26 projects. Explore the career knowledge graph." />
+<meta property="og:image" content="moanish.jpg" />
+<meta property="og:locale" content="en_SG" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Moanish Ashok Kumar — Forward Deployed AI Engineer" />
+<meta name="twitter:description" content="Forward Deployed Engineer Intern at Dyau · GraphForge · 3/3 Neo4j certified · 532 certifications · Incoming SUTD Design &amp; AI." />
+<meta name="twitter:image" content="moanish.jpg" />
+<meta name="theme-color" content="#0c0b09" />
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230c0b09'/><text x='50%25' y='58%25' font-family='Georgia,serif' font-size='22' font-weight='700' fill='%23f4ede0' text-anchor='middle' dominant-baseline='middle'>M</text><circle cx='25' cy='25' r='2.5' fill='%23e85d2c'/></svg>" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="archive">
+<div class="progress" id="progress"></div>
+
+<nav class="top" aria-label="Primary">
+  <a href="index.html" class="brand">M.A.K<span>.</span></a>
+  <div class="links">
+    <a href="index.html">← Main page</a>
+    <a href="#graph">Graph</a>
+    <a href="#work">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#credentials">Credentials</a>
+    <a href="#skills">Skills</a>
+    <a href="#writing">Writing</a>
+    <a href="#education">Education</a>
+  </div>
+  <a class="status" href="Moanish_Ashok_Kumar_CV.pdf" download>Download CV ↓</a>
+</nav>
+
+<header class="page-head" id="top">
+  <div class="wrap">
+    <div class="eyebrow"><span class="line"></span><span>The Archive · Updated <span data-updated>Dec 2026</span></span></div>
+    <h1>Everything, <em>in detail</em>.</h1>
+    <p>The <a href="index.html">main page</a> is the short version. This is the full record, built straight from my LinkedIn data: a knowledge graph of my career, every project and role, all 532 certifications and 100 skills.</p>
+    <div class="jump">
+      <a href="#graph">Career graph</a><a href="#work">27 projects</a><a href="#experience">8 roles</a><a href="#credentials">532 certifications</a><a href="#skills">100 skills</a><a href="#writing">Writing</a>
+    </div>
+  </div>
+</header>
+
+<!-- ───────── GRAPH ───────── -->
+<section class="sec reveal" id="graph">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">01 — Career Graph</span>
+      <h2>My career as a <em>knowledge graph</em>.</h2>
+      <p>I spend my days on graphs, so here is mine. Every organisation, project and core technology from my LinkedIn is a node, and the links are worked out from what each project actually used. Hover a node to trace its connections, drag to rearrange, and click a project to read about it.</p>
+    </div>
+    <div class="graph-shell">
+      <div class="graph-legend" id="legend"></div>
+      <canvas id="careerGraph" role="img" aria-label="Interactive network graph linking Moanish's organisations, projects and technologies"></canvas>
+      <div class="graph-tip" id="tip"></div>
+      <div class="graph-foot"><span id="graphStats">Loading graph…</span><button id="graphReset" type="button">Reset layout ↺</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── ALL PROJECTS ───────── -->
+<section class="sec alt reveal" id="work">
+  <div class="wrap">
+    <div class="head"><span class="num">02 — Projects</span><h2>Every <em>project</em>.</h2><p>All my projects from LinkedIn, plus personal builds. Filter by where I did them, and open any row for the full write-up.</p></div>
+    <div class="filters" id="projFilters" role="group" aria-label="Filter projects" style="margin-top:0"><span class="lab">Filter</span></div>
+    <div class="plist" id="projList"></div>
+  </div>
+</section>
+
+<!-- ───────── EXPERIENCE ───────── -->
+<section class="sec reveal" id="experience">
+  <div class="wrap">
+    <div class="head"><span class="num">03 — Experience</span><h2>Where I've <em>worked</em>.</h2><p>Eight roles since 2023, from the production floor and the river to the bank pilot. Every one taught me something I still use.</p></div>
+    <div id="xpList"></div>
+  </div>
+</section>
+
+<!-- ───────── CREDENTIALS ───────── -->
+<section class="sec alt reveal" id="credentials">
+  <div class="wrap">
+    <div class="head"><span class="num">04 — Credentials</span><h2><span data-count="certs">532</span> certifications, all <em>searchable</em>.</h2><p>Every licence and certification on my LinkedIn, straight from the export. Search by name, filter by issuer or year, or click a bar to jump to that issuer.</p></div>
+
+    <div class="cred-top">
+      <div class="neo" id="neoCard">
+        <div class="k">Latest · Nov 2026</div>
+        <h3>All three Neo4j certifications in three weeks</h3>
+        <div class="score"><span>Neo4j Certified Professional</span><b>95%</b><div class="bar"><i data-w="95"></i></div></div>
+        <div class="score"><span>Neo4j Graph Data Science</span><b>98%</b><div class="bar"><i data-w="98"></i></div></div>
+        <div class="score"><span>Neo4j &amp; Generative AI</span><b>100%</b><div class="bar"><i data-w="100"></i></div></div>
+        <div class="foot">Plus 8 GraphAcademy courses: Cypher, vector indexes, knowledge graphs with LLMs, neo4j-graphrag, LangChain and agents in Aura.</div>
+      </div>
+      <div class="issuers">
+        <div class="sub-k"><span>By issuer</span><span id="issuerCount"></span></div>
+        <div id="issuerBars"></div>
+      </div>
+    </div>
+
+    <div class="timeline-chart">
+      <div class="sub-k"><span>Certifications earned per month</span><span id="chartRange"></span></div>
+      <svg id="certChart" preserveAspectRatio="none" aria-label="Bar chart of certifications earned per month"></svg>
+      <div class="chart-note" id="chartNote">Hover a bar to see the month.</div>
+    </div>
+
+    <div class="explorer" id="explorer">
+      <div class="ex-bar">
+        <input id="exSearch" type="search" placeholder="Search 532 credentials: try “RAG”, “Kubernetes”, “Neo4j”…" aria-label="Search credentials" />
+        <select id="exIssuer" aria-label="Filter by issuer"><option value="">All issuers</option></select>
+        <select id="exYear" aria-label="Filter by year"><option value="">All years</option></select>
+      </div>
+      <div class="ex-meta" id="exMeta"></div>
+      <div class="clist" id="exList"></div>
+      <button class="btn ex-more" id="exMore" type="button">Show more</button>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── SKILLS ───────── -->
+<section class="sec reveal" id="skills">
+  <div class="wrap">
+    <div class="head"><span class="num">05 — Skills</span><h2>What I <em>use</em>.</h2></div>
+    <div class="skills-matrix">
+      <div class="sb"><div class="ic">α</div><h3>Graphs &amp; GraphRAG</h3><ul><li>Neo4j · Cypher · Data modelling</li><li>Graph Data Science · Projections</li><li>Knowledge graphs · Vector search</li><li>neo4j-graphrag · LangChain · MCP</li><li>AML · Fraud · KOL network analytics</li></ul></div>
+      <div class="sb"><div class="ic">β</div><h3>AI &amp; ML</h3><ul><li>Python · PyTorch · TensorFlow · Keras</li><li>scikit-learn · XGBoost · CatBoost</li><li>NLP · CNNs · Transformers</li><li>RAG · Agents · LangGraph · CrewAI</li><li>Ollama · local LLMs · GPT-4o</li></ul></div>
+      <div class="sb"><div class="ic">γ</div><h3>Enterprise Platforms</h3><ul><li>Java · Spring Boot microservices</li><li>Next.js · TypeScript · React</li><li>Oracle Autonomous DB · PostgreSQL</li><li>Keycloak · Data tokenisation</li><li>Salesforce · Jira · SIT / UAT</li></ul></div>
+      <div class="sb"><div class="ic">δ</div><h3>Cloud &amp; DevOps</h3><ul><li>AWS Lambda · S3 · DynamoDB · IoT Core</li><li>API Gateway · Rekognition · SNS</li><li>Docker · Kubernetes · Istio</li><li>Databricks · Google Cloud · IBM Cloud</li><li>CI/CD · GitOps · OpenTelemetry</li></ul></div>
+      <div class="sb"><div class="ic">ε</div><h3>RPA &amp; Automation</h3><ul><li>Power Automate Desktop</li><li>UiPath Studio · Orchestrator</li><li>Power Apps · AI Builder · Copilot Studio</li><li>n8n · Make · OpenAI API</li><li>SharePoint · Outlook · Excel</li></ul></div>
+      <div class="sb"><div class="ic">ζ</div><h3>Data &amp; Analytics</h3><ul><li>Pandas · NumPy · SQL</li><li>Power BI · KNIME · Cognos</li><li>Airflow · Kafka · ETL pipelines</li><li>R · Statistics · Regression</li><li>Excel · PivotTables · dashboards</li></ul></div>
+      <div class="sb"><div class="ic">η</div><h3>Security &amp; Networking</h3><ul><li>Cisco Ethical Hacker · Network Defense</li><li>Wireshark · Packet Tracer · Linux</li><li>OWASP Top 10 · Zero Trust</li><li>OpenSSF · Sigstore · Secure SDLC</li><li>Securing LLM &amp; NLP APIs</li></ul></div>
+      <div class="sb"><div class="ic">θ</div><h3>Design &amp; Delivery</h3><ul><li>Design Thinking · Lean · 5S</li><li>Journey mapping · DILO · Miro</li><li>Figma · UX research</li><li>Agile · Scrum · Project management</li><li>Video production · Comms</li></ul></div>
+    </div>
+    <div class="cloud">
+      <div class="sub-k"><span>All 100 skills on LinkedIn</span><span>Grouped automatically</span></div>
+      <div class="cloud-groups" id="skillGroups"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── WRITING ───────── -->
+<section class="sec alt reveal" id="writing">
+  <div class="wrap">
+    <div class="head"><span class="num">06 — Writing</span><h2>Thinking out <em>loud</em>.</h2><p>A few things I've posted on LinkedIn, about building, learning and what comes next.</p></div>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
+
+<!-- ───────── EDUCATION ───────── -->
+<section class="sec reveal" id="education">
+  <div class="wrap">
+    <div class="head"><span class="num">07 — Education</span><h2>The <em>long</em> arc.</h2></div>
+    <div id="eduList"></div>
+  </div>
+</section>
+
+<!-- ───────── PRESS ───────── -->
+<section class="sec alt reveal" style="padding:90px 0">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:30px"><span class="num">08 — As featured in</span><div>
+      <blockquote class="press-q">"Building the Procurement RPA Bot taught me how technology can <em>free people to focus on higher-value work</em>."</blockquote>
+      <div class="press-s">Mandai Wildlife Group · Innovation Talent Programme feature, Mar 2026<br><a href="https://www.linkedin.com/pulse/where-innovation-creativity-wildlife-conservation-9umic" target="_blank" rel="noopener">Read the full article ↗</a></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="contact reveal" id="contact" style="padding:120px 0">
+  <div class="mark">M.</div>
+  <div class="pre">— That's everything —</div>
+  <h2>Let's <em>talk</em>.</h2>
+  <div class="cta">
+    <a class="btn solid" href="mailto:ishmoan@gmail.com">Email me <span>↗</span></a>
+    <a class="btn" href="Moanish_Ashok_Kumar_CV.pdf" download>Download CV <span>↓</span></a>
+    <a class="btn" href="index.html">Back to main page <span>←</span></a>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Moanish Ashok Kumar <i>·</i> Singapore</div>
+  <div>The Archive <i>·</i> Data from LinkedIn, <span data-updated>Dec 2026</span></div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
